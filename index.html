@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ซองจดหมายออนไลน์ 💍</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #fdeff9, #ecf5ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .envelope {
+      width: 320px;
+      height: 200px;
+      background: #fff;
+      position: relative;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .envelope:hover {
+      transform: scale(1.03);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #f7c6d0;
+      clip-path: polygon(0 0, 100% 0, 50% 55%);
+      transition: transform 0.8s ease;
+      transform-origin: top;
+      z-index: 3;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .label {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      font-weight: bold;
+      color: #b04a6f;
+      z-index: 2;
+    }
+
+    .content {
+      position: absolute;
+      top: 15px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: #fff;
+      border-radius: 6px;
+      padding: 12px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    .envelope.open .content {
+      opacity: 1;
+      transform: translateY(0);
+      z-index: 4;
+    }
+
+    .content h3 {
+      margin-top: 0;
+      color: #d63384;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .slip {
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .slip img {
+      max-width: 100%;
+      border-radius: 6px;
+      border: 1px solid #eee;
+    }
+
+    .wish {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+      background: #fff6fa;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 6px;
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope" onclick="this.classList.toggle('open')">
+    <div class="flap"></div>
+    <div class="content">
+      <h3>💍 ด้วยความยินดีอย่างยิ่ง 💍</h3>
+
+      <div class="slip">
+        <!-- ใส่รูปสลิปเงินโอน -->
+        <img src="slip.jpg" alt="สลิปเงินโอน" />
+      </div>
+
+      <div class="wish">
+        ดีใจจากใจจริงกับก้าวสำคัญของชีวิตนะ 🤍<br />
+        จากวันที่เคยหัวเราะ พูดคุย และผ่านอะไรด้วยกันมา<br />
+        วันนี้ได้เห็นเธอเจอคนที่พร้อมจะดูแลและเดินไปด้วยกันตลอดทาง<br />
+        <br />
+        ขอให้ความรักครั้งนี้เต็มไปด้วยความเข้าใจ ความสบายใจ<br />
+        และเป็นพื้นที่ปลอดภัยของกันและกันในทุก ๆ วัน<br />
+        ยินดีกับการเริ่มต้นบทใหม่ของชีวิตจริง ๆ 🤍
+      </div>
+    </div>
+    <div class="label">ถึงคู่หมั้นคนพิเศษ</div>
+    <div class="hint">แตะที่ซองเพื่อเปิด</div>
+  </div>
+
+</body>
+</html>
